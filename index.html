@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олден — барбершоп</title>
+<meta name="claude:search" content="Демо-сайт барбершопу «Олден» з покроковим онлайн-записом: послуга, день і година, майстер, контакти. Чорно-білий дизайн зі скляним ефектом Liquid Glass та плавними анімаціями. Записи зберігаються в онлайн-базі.">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e9ec;--fg:#0a0a0a;--mut:#55555c;--glass:rgba(255,255,255,.42);--edge:rgba(255,255,255,.95);--blob:#222;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050506;--fg:#fff;--mut:#b4b4bc;--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.28);--blob:#ddd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#050506;--fg:#fff;--mut:#b4b4bc;--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.28);--blob:#ddd;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
+.blob{position:fixed;width:60vmax;height:60vmax;background:var(--blob);opacity:.3;filter:blur(50px);border-radius:42% 58% 63% 37%;animation:float 16s ease-in-out infinite alternate;z-index:-1;top:-20vmax;left:-25vmax}
+.blob+.blob{top:auto;left:auto;bottom:-25vmax;right:-25vmax;animation-duration:11s;animation-direction:alternate-reverse}
+@keyframes float{to{transform:translate(18vmax,14vmax) rotate(200deg) scale(1.25)}}
+main{max-width:520px;margin:auto;padding:28px 16px 40px}
+h1,h2{font-family:Comfortaa,Nunito,sans-serif;margin:0}
+h1{font-size:clamp(56px,19vw,96px);text-align:center;animation:drop 1s cubic-bezier(.2,1.5,.4,1) both}
+h1 span{display:inline-block;animation:wave 3s ease-in-out infinite}
+@keyframes wave{10%{transform:translateY(-8px)}20%{transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) scale(.8)}}
+.sub{text-align:center;color:var(--mut);margin:0 0 20px}
+.glass{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 1px var(--edge),inset 0 -8px 20px -12px var(--edge),0 10px 30px rgba(0,0,0,.18)}
+.card{border-radius:36px;padding:22px 16px}
+.bar{height:8px;border-radius:9px;margin-bottom:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--fg);border-radius:9px;transition:width .7s cubic-bezier(.3,1.4,.4,1)}
+h2{font-size:22px;text-align:center;margin-bottom:16px}
+button,input{font:inherit;color:var(--fg);border-radius:24px;padding:14px}
+button{cursor:pointer;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.3,2,.4,1),background .3s,color .3s}
+button:hover:not(:disabled){transform:translateY(-3px) scale(1.02)}
+button:active:not(:disabled){transform:scale(.92)}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,var(--edge) 50%,transparent 65%);transform:translateX(-110%);transition:transform .7s}
+button:hover:not(:disabled)::after,button.on::after{transform:translateX(110%)}
+button.on,.main{background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.grid{display:grid;gap:10px}
+.grid>*{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.85)}}
+.row{display:flex;justify-content:space-between;gap:10px;text-align:left;font-weight:800}
+.four{grid-template-columns:repeat(4,1fr)}
+.four button{padding:12px 0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px}
+.days button{flex:0 0 74px}
+.barber{display:flex;align-items:center;gap:14px;text-align:left;font-weight:800;border-radius:34px;padding:10px}
+.ava{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#111,#999,#222,#777,#111);color:#fff;font-family:Comfortaa,sans-serif}
+input{width:100%;text-align:center}
+.back{margin-top:16px;width:100%}
+#view{transition:opacity .35s,transform .45s cubic-bezier(.4,0,.2,1),filter .35s}
+#view.out{opacity:0;transform:translateX(calc(var(--dir)*-60px)) scale(.92);filter:blur(12px)}
+#view.in{transition:none;opacity:0;transform:translateX(calc(var(--dir)*60px)) scale(1.06);filter:blur(12px)}
+.ok{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:56px;animation:pop 1s cubic-bezier(.2,2,.4,1) both;--i:0}
+.center{text-align:center}
+#msg{text-align:center;min-height:24px;margin:10px 0 0}
+#mine{margin-top:24px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div>
+<main>
+<h1 aria-label="Олден"></h1>
+<p class="sub">Чоловічі стрижки та борода</p>
+<div class="bar glass"><i id="bar"></i></div>
+<section class="card glass"><div id="view"></div><p id="msg" role="status"></p></section>
+<div id="mine" class="grid"></div>
+<p class="sub" style="margin-top:24px">Демо: майстри вигадані.</p>
+</main>
+<script>
+const S=[["Стрижка",450],["Борода",300],["Стрижка й борода",650]];
+const B=["Андрій Коваль","Максим Бондар","Ілля Мельник"];
+const $=id=>document.getElementById(id);
+[..."Олден"].forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=i*.12+"s";document.querySelector("h1").append(s)});
+let saved=[];try{saved=JSON.parse(localStorage.getItem("olden-db"))||[]}catch(e){}
+const store=()=>{try{localStorage.setItem("olden-db",JSON.stringify(saved))}catch(e){}};
+let sel={},step=0,busy=false;
+const n=new Date();
+const days=[...Array(14)].map((_,i)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()+i));
+const fmt=(d,o)=>new Date(d).toLocaleDateString("uk-UA",o);
+const URL_="https://gtqscbjidrjkslfjopbk.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_v8UpK0PdHtfJj-c6Bcw3Zw_OQrESSuX";
+async function rpc(fn,body){
+const r=await fetch(URL_+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+const t=await r.text(),j=t?JSON.parse(t):null;
+if(!r.ok)throw j||{};
+return j;
+}
+const iso=d=>{const x=new Date(d);return [x.getFullYear(),x.getMonth()+1,x.getDate()].map(v=>String(v).padStart(2,"0")).join("-")};
+let slots=new Set(),ready=false,sending=false;
+const taken=(b,d,t)=>slots.has(b+"|"+iso(d)+"|"+t);
+async function load(){
+try{const list=await rpc("busy_slots");slots=new Set(list.map(x=>x.barber+"|"+x.day+"|"+x.hour));ready=true;if(!busy&&(step===1||step===2))draw()}
+catch(e){$("msg").textContent="Немає зв’язку з базою. Перевірте інтернет і оновіть сторінку."}
+}
+function add(box,tag,cls,html,click){const e=document.createElement(tag);e.className=cls;e.innerHTML=html;e.style.setProperty("--i",box.children.length);if(click)e.onclick=()=>click(e);box.append(e);return e}
+function go(to){
+if(busy)return;busy=true;
+const v=$("view");v.style.setProperty("--dir",to>step?1:-1);$("msg").textContent="";
+setTimeout(()=>{v.className="out";setTimeout(()=>{step=to;draw();v.className="in";v.offsetWidth;v.className="";busy=false},380)},220);
+}
+function choose(el,k,val,to){if(busy)return;el.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));el.classList.add("on");sel[k]=val;go(to)}
+function draw(){
+const v=$("view");v.innerHTML="";
+$("bar").style.width=(step+1)*20+"%";
+add(v,"h2","",["Оберіть послугу","Оберіть день і годину","Оберіть майстра","Ваші дані","Вас записано"][step]);
+if(step===0){const g=add(v,"div","grid","");S.forEach((s,i)=>add(g,"button","glass row",`<span>${s[0]}</span><span>${s[1]} грн</span>`,e=>choose(e,"s",i,1)))}
+if(step===1){
+const row=add(v,"div","days",""),g=add(v,"div","grid four","");
+const times=()=>{g.innerHTML="";for(let h=10;h<20;h++){const b=add(g,"button","glass",h+":00",e=>choose(e,"t",h,2));b.disabled=!ready||new Date(sel.d).setHours(h)<=Date.now()||B.every((_,i)=>taken(i,sel.d,h))}};
+sel.d=sel.d||days[new Date().getHours()<19?0:1].toDateString();
+days.forEach(d=>add(row,"button","glass"+(sel.d===d.toDateString()?" on":""),`${fmt(d,{weekday:"short"})}<br>${fmt(d,{day:"numeric",month:"short"})}`,e=>{sel.d=d.toDateString();row.querySelectorAll("button").forEach(b=>b.classList.remove("on"));e.classList.add("on");times()}));
+times();
+}
+if(step===2){const g=add(v,"div","grid","");B.forEach((name,i)=>{const busyOne=taken(i,sel.d,sel.t);const b=add(g,"button","glass barber",`<span class="ava">${name.split(" ").map(w=>w[0]).join("")}</span><span>${name}${busyOne?"<br>зайнятий":""}</span>`,e=>choose(e,"b",i,3));b.disabled=busyOne})}
+if(step===3){const g=add(v,"div","grid","");
+const name=add(g,"input","glass","");name.placeholder="Ім’я";name.autocomplete="name";name.maxLength=60;name.setAttribute("aria-label","Ім’я");
+const tel=add(g,"input","glass","");tel.type="tel";tel.placeholder="Телефон";tel.autocomplete="tel";tel.maxLength=20;tel.setAttribute("aria-label","Телефон");
+add(g,"button","glass main","Записатися",async()=>{if(busy||sending)return;if(!name.value.trim()||tel.value.replace(/\D/g,"").length<9)return $("msg").textContent="Вкажіть ім’я та номер телефону.";sending=true;$("msg").textContent="Записуємо…";
+try{const id=await rpc("book",{p_service:sel.s,p_barber:sel.b,p_day:iso(sel.d),p_hour:sel.t,p_name:name.value.trim(),p_phone:tel.value.trim()});
+saved.push({...sel,id});store();await load();go(4);mine()}
+catch(e){if(e.code==="23505"){await load();go(1);setTimeout(()=>$("msg").textContent="Цей час щойно зайняли. Оберіть інший.",800)}else $("msg").textContent="Не вдалося записатися. Спробуйте ще раз."}
+sending=false})}
+if(step===4){add(v,"div","ok","✓");add(v,"p","center",`${fmt(sel.d,{day:"numeric",month:"long"})} о ${sel.t}:00<br>${B[sel.b]}, ${S[sel.s][0]}`);add(v,"button","glass back","Новий запис",()=>{sel={};go(0)})}
+else if(step>0)add(v,"button","glass back","Назад",()=>go(step-1));
+}
+function mine(){
+const m=$("mine");m.innerHTML="";
+saved.forEach((r,i)=>{const b=add(m,"button","glass row","<span></span><span>Скасувати</span>",async()=>{if(busy||sending)return;sending=true;
+try{await rpc("cancel_booking",{p_id:r.id});saved.splice(saved.indexOf(r),1);store();mine();await load()}
+catch(e){$("msg").textContent="Не вдалося скасувати. Спробуйте ще раз."}
+sending=false});b.firstChild.textContent=`${fmt(r.d,{day:"numeric",month:"long"})}, ${r.t}:00, ${B[r.b]}`});
+}
+draw();mine();load();setInterval(load,20000);
+</script>
+</body>
+</html>
